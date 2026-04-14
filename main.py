@@ -3,11 +3,9 @@ from discord.ext import tasks
 import asyncio
 from resulter import fetch_results
 from dotenv import load_dotenv
-from keep_alive import keep_alive
 
 load_dotenv()
 
-keep_alive()
 
 intents = discord.Intents.default()
 intents.message_content = True
@@ -34,7 +32,7 @@ async def on_message(message):
         return
 
     # "goon initiate" command
-    if message.author.guild_permissions.administrator:
+    if message.author.id ==759371051112726548 :
         if message.content.startswith("goon initiate"):
             if message.channel.id not in CHANNELS:
                 CHANNELS.append(message.channel.id)
@@ -59,11 +57,7 @@ async def on_message(message):
             )
             await message.channel.send(embed=em)
 
-    else:
-        await message.channel.send("Admin perms required.")
-        
-
-@tasks.loop(seconds=60)
+@tasks.loop(seconds=90)
 async def the_loop():
     # Only run if there is actually a channel to report to
     if not CHANNELS:
@@ -89,7 +83,7 @@ async def the_loop():
         alert_em = discord.Embed(
             title="NEW CBSE RESULT LINK DETECTED",
             url="https://results.cbse.nic.in/",
-            description=f"Total results now available: **{result.get('items')}**",
+            description=f"Total results now available: **{result.get('items')}**\n<@795666745855705108> <@759371051112726548>",
             color=discord.Color.green() # Green for success/new results
         )
         alert_em.set_footer(text="Goonbot Monitor • April 2026")
